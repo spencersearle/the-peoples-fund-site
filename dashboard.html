@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Member Dashboard — The People's Fund</title>
+  <meta name="description" content="The People's Fund member dashboard — track your deals, network connections, business profile, and activity inside the peer investment network." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+  <!-- ============ NAV (shared) ============ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand" aria-label="The People's Fund home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#15294D"/>
+          <circle cx="16" cy="11" r="3.1" fill="#C0A062"/>
+          <circle cx="10" cy="20" r="3.1" fill="#C0A062"/>
+          <circle cx="22" cy="20" r="3.1" fill="#C0A062"/>
+          <path d="M16 11 L10 20 M16 11 L22 20 M10 20 L22 20" stroke="#C0A062" stroke-width="1.4" opacity=".55"/>
+        </svg>
+        The People's Fund
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="membership.html">Membership</a>
+        <a href="about.html">About</a>
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+      </nav>
+      <div class="nav__cta">
+        <a href="membership.html" class="btn btn-ghost">Membership</a>
+        <a href="join.html" class="btn btn-primary">Apply to Join</a>
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MOCK PAYWALL / ACCESS GATE ============ -->
+  <div class="paywall" id="paywall" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+    <div class="paywall__card">
+      <div class="paywall__lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <span class="eyebrow">Members Only</span>
+      <h2 id="paywallTitle" style="margin-top:6px;">Unlock your member dashboard</h2>
+      <p style="font-size:.95rem; margin-top:10px;">The dashboard is available to vetted members of The People's Fund. Select your membership to continue.</p>
+
+      <div class="paywall__plans" role="radiogroup" aria-label="Membership plan">
+        <label class="plan-opt">
+          <input type="radio" name="plan" value="Explorer">
+          <span class="plan-opt__name">Explorer</span>
+          <span class="plan-opt__price">$2,500/yr</span>
+        </label>
+        <label class="plan-opt sel">
+          <input type="radio" name="plan" value="Builder" checked>
+          <span class="plan-opt__name">Builder &nbsp;<span class="chip chip--gold" style="font-size:.66rem;">★ Popular</span></span>
+          <span class="plan-opt__price">$5,000/yr</span>
+        </label>
+        <label class="plan-opt">
+          <input type="radio" name="plan" value="Cornerstone">
+          <span class="plan-opt__name">Cornerstone</span>
+          <span class="plan-opt__price">$10,000/yr</span>
+        </label>
+      </div>
+
+      <button class="btn btn-gold btn-lg" id="unlockBtn" style="width:100%;">Unlock Dashboard</button>
+      <p class="paywall__note">This is a demonstration paywall — no payment is processed and no card is required. Click to preview the member experience. Membership is not a securities transaction.</p>
+    </div>
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <main class="dash" id="dash" aria-hidden="true">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="dash__head reveal">
+        <div class="dash__avatar" aria-hidden="true">SV</div>
+        <div class="dash__id">
+          <h1>Summit Valley Roasters</h1>
+          <div class="dash__meta">
+            <span class="chip chip--gold" id="tierChip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.6 5.7 21l2.3-7.1-6-4.5h7.6z"/></svg>
+              Builder Member
+            </span>
+            <span class="chip chip--green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Verified
+            </span>
+            <span class="chip chip--navy">Member since Mar 2026</span>
+          </div>
+        </div>
+        <div class="dash__actions">
+          <a href="#" class="btn btn-ghost">Edit Profile</a>
+          <a href="#" class="btn btn-primary">Browse Deal Board</a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <section class="dash-stats reveal" data-d="1" aria-label="Portfolio summary">
+        <div class="dash-stat">
+          <div class="dash-stat__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Capital Invested</div>
+          <div class="dash-stat__value">$295K</div>
+          <div class="dash-stat__sub">Across 3 portfolio companies</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Capital Raised</div>
+          <div class="dash-stat__value">$150K</div>
+          <div class="dash-stat__sub">From 2 network investors</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 0M22 21v-2a4 4 0 0 0-3-3.87"/></svg>Active Deals</div>
+          <div class="dash-stat__value">4</div>
+          <div class="dash-stat__sub">2 outbound · 2 inbound</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>Network Connections</div>
+          <div class="dash-stat__value">17</div>
+          <div class="dash-stat__sub">5 introductions this quarter</div>
+        </div>
+      </section>
+
+      <!-- Main grid -->
+      <div class="dash-grid">
+
+        <!-- LEFT: Deals -->
+        <div>
+          <section class="panel reveal">
+            <div class="panel__head">
+              <h2>Your Deals</h2>
+              <a href="#" class="link-arrow">View all
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+
+            <!-- table (desktop/tablet) -->
+            <div class="deals-wrap" style="overflow-x:auto;">
+              <table class="deals">
+                <thead>
+                  <tr><th>Counterparty</th><th>Direction</th><th>Structure</th><th>Amount</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="co">
+                        <span class="co__logo" style="background:#2F6F4E;">EP</span>
+                        <span><span class="co__name">EverPack Supply</span><br><span class="co__sub">Packaging · Austin, TX</span></span>
+                      </div>
+                    </td>
+                    <td><span class="dir dir--out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>You invested</span></td>
+                    <td>Equity + Service<br><span class="co__sub">15% equity</span></td>
+                    <td><strong>$120,000</strong></td>
+                    <td><span class="deal-status deal-status--active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="co">
+                        <span class="co__logo" style="background:#1F3D6B;">NL</span>
+                        <span><span class="co__name">NorthLine Logistics</span><br><span class="co__sub">Distribution · Denver, CO</span></span>
+                      </div>
+                    </td>
+                    <td><span class="dir dir--out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>You invested</span></td>
+                    <td>Revenue Share<br><span class="co__sub">5% monthly · 1.4x cap</span></td>
+                    <td><strong>$75,000</strong></td>
+                    <td><span class="deal-status deal-status--active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="co">
+                        <span class="co__logo" style="background:#7A5B2E;">BC</span>
+                        <span><span class="co__name">Bright Co. Studios</span><br><span class="co__sub">Creative agency · Nashville, TN</span></span>
+                      </div>
+                    </td>
+                    <td><span class="dir dir--out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>You invested</span></td>
+                    <td>Convertible Note<br><span class="co__sub">7% · 20% discount</span></td>
+                    <td><strong>$100,000</strong></td>
+                    <td><span class="deal-status deal-status--closed">Closed</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="co">
+                        <span class="co__logo" style="background:#15294D;">HV</span>
+                        <span><span class="co__name">Harvest &amp; Vine</span><br><span class="co__sub">Food &amp; beverage · Portland, OR</span></span>
+                      </div>
+                    </td>
+                    <td><span class="dir dir--in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 7 7 17M15 17H7V9"/></svg>Invested in you</span></td>
+                    <td>Minority Equity<br><span class="co__sub">10% equity</span></td>
+                    <td><strong>$90,000</strong></td>
+                    <td><span class="deal-status deal-status--active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="co">
+                        <span class="co__logo" style="background:#8a6d2f;">CM</span>
+                        <span><span class="co__name">Cedar Mill Goods</span><br><span class="co__sub">E-commerce · Boise, ID</span></span>
+                      </div>
+                    </td>
+                    <td><span class="dir dir--in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 7 7 17M15 17H7V9"/></svg>Invested in you</span></td>
+                    <td>Revenue Share<br><span class="co__sub">4% monthly · 1.3x cap</span></td>
+                    <td><strong>$60,000</strong></td>
+                    <td><span class="deal-status deal-status--pending">Pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- cards (mobile) -->
+            <div class="deals-cards">
+              <div class="deal-card">
+                <div class="deal-card__top"><span class="co__logo" style="background:#2F6F4E;">EP</span><span><span class="co__name">EverPack Supply</span><br><span class="co__sub">Packaging · Austin, TX</span></span></div>
+                <div class="deal-card__row"><span>Direction</span><span class="dir dir--out">You invested</span></div>
+                <div class="deal-card__row"><span>Structure</span><span>Equity + Service (15%)</span></div>
+                <div class="deal-card__row"><span>Amount</span><span>$120,000</span></div>
+                <div class="deal-card__row"><span>Status</span><span><span class="deal-status deal-status--active">Active</span></span></div>
+              </div>
+              <div class="deal-card">
+                <div class="deal-card__top"><span class="co__logo" style="background:#1F3D6B;">NL</span><span><span class="co__name">NorthLine Logistics</span><br><span class="co__sub">Distribution · Denver, CO</span></span></div>
+                <div class="deal-card__row"><span>Direction</span><span class="dir dir--out">You invested</span></div>
+                <div class="deal-card__row"><span>Structure</span><span>Revenue Share</span></div>
+                <div class="deal-card__row"><span>Amount</span><span>$75,000</span></div>
+                <div class="deal-card__row"><span>Status</span><span><span class="deal-status deal-status--active">Active</span></span></div>
+              </div>
+              <div class="deal-card">
+                <div class="deal-card__top"><span class="co__logo" style="background:#7A5B2E;">BC</span><span><span class="co__name">Bright Co. Studios</span><br><span class="co__sub">Creative · Nashville, TN</span></span></div>
+                <div class="deal-card__row"><span>Direction</span><span class="dir dir--out">You invested</span></div>
+                <div class="deal-card__row"><span>Structure</span><span>Convertible Note</span></div>
+                <div class="deal-card__row"><span>Amount</span><span>$100,000</span></div>
+                <div class="deal-card__row"><span>Status</span><span><span class="deal-status deal-status--closed">Closed</span></span></div>
+              </div>
+              <div class="deal-card">
+                <div class="deal-card__top"><span class="co__logo" style="background:#15294D;">HV</span><span><span class="co__name">Harvest &amp; Vine</span><br><span class="co__sub">F&amp;B · Portland, OR</span></span></div>
+                <div class="deal-card__row"><span>Direction</span><span class="dir dir--in">Invested in you</span></div>
+                <div class="deal-card__row"><span>Structure</span><span>Minority Equity (10%)</span></div>
+                <div class="deal-card__row"><span>Amount</span><span>$90,000</span></div>
+                <div class="deal-card__row"><span>Status</span><span><span class="deal-status deal-status--active">Active</span></span></div>
+              </div>
+              <div class="deal-card">
+                <div class="deal-card__top"><span class="co__logo" style="background:#8a6d2f;">CM</span><span><span class="co__name">Cedar Mill Goods</span><br><span class="co__sub">E-commerce · Boise, ID</span></span></div>
+                <div class="deal-card__row"><span>Direction</span><span class="dir dir--in">Invested in you</span></div>
+                <div class="deal-card__row"><span>Structure</span><span>Revenue Share</span></div>
+                <div class="deal-card__row"><span>Amount</span><span>$60,000</span></div>
+                <div class="deal-card__row"><span>Status</span><span><span class="deal-status deal-status--pending">Pending</span></span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Recent activity -->
+          <section class="panel reveal">
+            <div class="panel__head"><h2>Recent Activity</h2></div>
+            <div class="activity"><span class="activity__dot" aria-hidden="true"></span><div><div class="activity__text"><b>Cedar Mill Goods</b> submitted a revenue-share proposal for your review.</div><div class="activity__time">2 days ago</div></div></div>
+            <div class="activity"><span class="activity__dot" aria-hidden="true"></span><div><div class="activity__text">Warm introduction made to <b>Lattice HR Collective</b> (talent sharing).</div><div class="activity__time">5 days ago</div></div></div>
+            <div class="activity"><span class="activity__dot" aria-hidden="true"></span><div><div class="activity__text">Your deal with <b>EverPack Supply</b> closed and is now active.</div><div class="activity__time">2 weeks ago</div></div></div>
+            <div class="activity"><span class="activity__dot" aria-hidden="true"></span><div><div class="activity__text">You registered for the <b>Q2 Deal Day</b> virtual event.</div><div class="activity__time">3 weeks ago</div></div></div>
+          </section>
+        </div>
+
+        <!-- RIGHT: Profile, performance, network, events -->
+        <div>
+          <section class="panel reveal" data-d="1">
+            <div class="panel__head"><h2>Business Profile</h2></div>
+            <ul class="detail-list">
+              <li><span class="k">Industry</span><span class="v">Specialty Coffee Roasting</span></li>
+              <li><span class="k">Annual Revenue</span><span class="v">$1.2M</span></li>
+              <li><span class="k">Structure</span><span class="v">S-Corp</span></li>
+              <li><span class="k">Years Operating</span><span class="v">6 years</span></li>
+              <li><span class="k">Location</span><span class="v">Salt Lake City, UT</span></li>
+              <li><span class="k">Employees</span><span class="v">14</span></li>
+            </ul>
+          </section>
+
+          <section class="panel reveal" data-d="1">
+            <div class="panel__head"><h2>Portfolio Performance</h2></div>
+            <p style="font-size:.85rem; color:var(--text-muted); margin-bottom:4px;">NorthLine Revenue Share — return progress</p>
+            <div class="bar" aria-hidden="true"><div class="bar__fill" style="width:64%;"></div></div>
+            <p style="font-size:.82rem; color:var(--text-faint); margin-top:6px;">$67K of $105K (1.4x) returned · 64%</p>
+            <p style="font-size:.85rem; color:var(--text-muted); margin:18px 0 4px;">Bright Co. Note — time to conversion</p>
+            <div class="bar" aria-hidden="true"><div class="bar__fill" style="width:38%;"></div></div>
+            <p style="font-size:.82rem; color:var(--text-faint); margin-top:6px;">14 of 36 months elapsed · converts on next raise</p>
+          </section>
+
+          <section class="panel reveal" data-d="2">
+            <div class="panel__head"><h2>Network</h2><a href="#" class="link-arrow">Directory
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+            <div class="conn"><span class="conn__logo" style="background:#2F6F4E;">EP</span><div><div class="conn__name">EverPack Supply</div><div class="conn__sub">Portfolio · distribution partner</div></div></div>
+            <div class="conn"><span class="conn__logo" style="background:#1F3D6B;">NL</span><div><div class="conn__name">NorthLine Logistics</div><div class="conn__sub">Portfolio · revenue share</div></div></div>
+            <div class="conn"><span class="conn__logo" style="background:#15294D;">HV</span><div><div class="conn__name">Harvest &amp; Vine</div><div class="conn__sub">Investor · co-marketing</div></div></div>
+            <div class="conn"><span class="conn__logo" style="background:#8a6d2f;">LH</span><div><div class="conn__name">Lattice HR Collective</div><div class="conn__sub">Introduced · talent sharing</div></div></div>
+          </section>
+
+          <section class="panel reveal" data-d="2">
+            <div class="panel__head"><h2>Upcoming Events</h2></div>
+            <div class="activity"><span class="activity__dot" aria-hidden="true"></span><div><div class="activity__text"><b>Q2 Deal Day</b> — present &amp; review opportunities</div><div class="activity__time">June 18 · Virtual · Registered</div></div></div>
+            <div class="activity"><span class="activity__dot" aria-hidden="true"></span><div><div class="activity__text"><b>Valuation Basics</b> workshop</div><div class="activity__time">June 26 · Virtual · 1 seat held</div></div></div>
+            <div class="activity"><span class="activity__dot" aria-hidden="true"></span><div><div class="activity__text"><b>Inaugural Annual Summit</b></div><div class="activity__time">Oct 9–10 · In person · Ticket included</div></div></div>
+          </section>
+        </div>
+      </div>
+
+      <p class="center form-note mt-l">Demonstration dashboard with sample data. The People's Fund is not a broker-dealer or investment adviser; figures shown are illustrative and not investment advice. <a href="#" id="lockLink" style="color:var(--navy); font-weight:500;">Lock dashboard</a></p>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER (shared) ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <a href="index.html" class="brand">
+            <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#C0A062"/>
+              <circle cx="16" cy="11" r="3.1" fill="#15294D"/>
+              <circle cx="10" cy="20" r="3.1" fill="#15294D"/>
+              <circle cx="22" cy="20" r="3.1" fill="#15294D"/>
+              <path d="M16 11 L10 20 M16 11 L22 20 M10 20 L22 20" stroke="#15294D" stroke-width="1.4" opacity=".55"/>
+            </svg>
+            The People's Fund
+          </a>
+          <p style="max-width:30ch; font-size:.94rem;">The peer investment network for growing businesses. Building the infrastructure for the companies that build America.</p>
+        </div>
+        <div class="footer__col">
+          <h5>Platform</h5>
+          <ul>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="how-it-works.html#structures">Deal Structures</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#mission">Mission</a></li>
+            <li><a href="join.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h5>Get Started</h5>
+          <ul>
+            <li><a href="join.html">Apply for Membership</a></li>
+            <li><a href="membership.html">Compare Tiers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <p><strong style="color:var(--text-on-dark-muted);">Important disclosures.</strong> The People's Fund is a membership network and community platform. It is not a broker-dealer, investment adviser, or securities exchange, and nothing on this website constitutes investment, legal, financial, or tax advice or an offer or solicitation to buy or sell any security.</p>
+        <p>Membership provides access to community, education, and introductions; it is not a securities transaction. Any investment between members is made solely between those parties, who are encouraged to seek independent legal and financial counsel. Transaction-facilitation services require partnership with a FINRA-registered broker-dealer and are not offered until that structure is in place. All figures, projections, and sample deals shown are illustrative estimates and not guarantees of outcome.</p>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 The People's Fund. All rights reserved.</span>
+        <span>Building the infrastructure for the companies that build America.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var KEY = 'pf_member_unlocked';
+      var paywall = document.getElementById('paywall');
+      var dash = document.getElementById('dash');
+      var tierChip = document.getElementById('tierChip');
+
+      function reveal() {
+        document.querySelectorAll('#dash .reveal').forEach(function (el) { el.classList.add('in'); });
+      }
+      function unlock(tier) {
+        if (tier && tierChip) {
+          tierChip.lastChild.textContent = ' ' + tier + ' Member';
+        }
+        paywall.setAttribute('hidden', '');
+        dash.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = '';
+        reveal();
+      }
+
+      // Plan selection styling
+      var opts = document.querySelectorAll('.plan-opt');
+      opts.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          opts.forEach(function (o) { o.classList.remove('sel'); });
+          opt.classList.add('sel');
+          opt.querySelector('input').checked = true;
+        });
+      });
+
+      // If already unlocked this session, skip the paywall
+      try {
+        var saved = sessionStorage.getItem(KEY);
+        if (saved) { unlock(saved); }
+        else { document.body.style.overflow = 'hidden'; }
+      } catch (e) { document.body.style.overflow = 'hidden'; }
+
+      document.getElementById('unlockBtn').addEventListener('click', function () {
+        var checked = document.querySelector('input[name="plan"]:checked');
+        var tier = checked ? checked.value : 'Builder';
+        try { sessionStorage.setItem(KEY, tier); } catch (e) {}
+        unlock(tier);
+      });
+
+      var lockLink = document.getElementById('lockLink');
+      if (lockLink) {
+        lockLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          try { sessionStorage.removeItem(KEY); } catch (err) {}
+          dash.setAttribute('aria-hidden', 'true');
+          paywall.removeAttribute('hidden');
+          document.body.style.overflow = 'hidden';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

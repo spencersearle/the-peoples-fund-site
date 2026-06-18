@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apply to Join — The People's Fund</title>
+  <meta name="description" content="Apply to join The People's Fund — the peer investment network for post-revenue small businesses. Membership is reviewed and vetted." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand" aria-label="The People's Fund home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#15294D"/>
+          <circle cx="16" cy="11" r="3.1" fill="#C0A062"/>
+          <circle cx="10" cy="20" r="3.1" fill="#C0A062"/>
+          <circle cx="22" cy="20" r="3.1" fill="#C0A062"/>
+          <path d="M16 11 L10 20 M16 11 L22 20 M10 20 L22 20" stroke="#C0A062" stroke-width="1.4" opacity=".55"/>
+        </svg>
+        The People's Fund
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="membership.html">Membership</a>
+        <a href="about.html">About</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav__cta">
+        <a href="how-it-works.html" class="btn btn-ghost">How It Works</a>
+        <a href="join.html" class="btn btn-primary">Apply to Join</a>
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+
+    <!-- HERO -->
+    <section class="section" style="padding-bottom:1rem;">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="badge-pill">Founding Membership</span>
+          <h1>Apply to join the network.</h1>
+          <p class="lead">Membership is reviewed and vetted to protect the integrity of the network. Tell us about your business and a member of our team will be in touch. Founding membership is limited.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATION -->
+    <section class="section section--soft">
+      <div class="container" style="max-width:760px;">
+        <div class="card reveal" style="padding:40px; box-shadow:var(--shadow-lg);">
+
+          <form id="applyForm" novalidate>
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="company">Company name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" type="text" id="company" name="company" autocomplete="organization" required />
+                <div class="field__error">Please enter your company name.</div>
+              </div>
+              <div class="field">
+                <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" type="text" id="name" name="name" autocomplete="name" required />
+                <div class="field__error">Please enter your name.</div>
+              </div>
+            </div>
+
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="email">Work email <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" type="email" id="email" name="email" autocomplete="email" required />
+                <div class="field__error">Please enter a valid email address.</div>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input class="input" type="tel" id="phone" name="phone" autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="revenue">Annual revenue <span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="revenue" name="revenue" required>
+                  <option value="">Select range</option>
+                  <option value="Under $250K">Under $250K</option>
+                  <option value="$250K–$500K">$250K–$500K</option>
+                  <option value="$500K–$1M">$500K–$1M</option>
+                  <option value="$1M–$2.5M">$1M–$2.5M</option>
+                  <option value="$2.5M–$5M">$2.5M–$5M</option>
+                  <option value="Over $5M">Over $5M</option>
+                </select>
+                <div class="field__error">Please select your revenue range.</div>
+              </div>
+              <div class="field">
+                <label for="structure">Business structure <span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="structure" name="structure" required>
+                  <option value="">Select structure</option>
+                  <option value="LLC">LLC</option>
+                  <option value="S-Corp">S-Corp</option>
+                  <option value="C-Corp">C-Corp</option>
+                  <option value="Sole Proprietor">Sole Proprietor</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="field__error">Please select your business structure.</div>
+              </div>
+            </div>
+
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="years">Years in operation</label>
+                <select class="select" id="years" name="years">
+                  <option value="">Select range</option>
+                  <option value="Under 2 years">Under 2 years</option>
+                  <option value="2–5 years">2–5 years</option>
+                  <option value="5–10 years">5–10 years</option>
+                  <option value="10+ years">10+ years</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tier">Membership tier of interest</label>
+                <select class="select" id="tier" name="tier">
+                  <option value="">Select a tier</option>
+                  <option value="Explorer — $2,500/yr">Explorer — $2,500/yr</option>
+                  <option value="Builder — $5,000/yr">Builder — $5,000/yr</option>
+                  <option value="Cornerstone — $10,000/yr">Cornerstone — $10,000/yr</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Tell us about your business</label>
+              <textarea class="textarea" id="message" name="message" rows="5" placeholder="What does your business do, and what are you looking for from the network?"></textarea>
+            </div>
+
+            <p class="form-note">By applying you agree to our vetting process. A one-time vetting &amp; listing fee applies only if you proceed after review. Submitting this form does not create any investment relationship.</p>
+
+            <button type="submit" class="btn btn-gold btn-lg" style="width:100%; margin-top:.5rem;">Submit Application</button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="form-success__icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h3>Application received.</h3>
+            <p>Thank you for applying to The People's Fund. Our team reviews every application personally — we'll be in touch within a few business days.</p>
+            <a href="index.html" class="btn btn-ghost mt-s">Back to Home</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT HAPPENS NEXT -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">What Happens Next</span>
+          <h2>A personal review process.</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal" data-d="1">
+            <div class="card__num">01</div>
+            <h3>We Review</h3>
+            <p>Our team reviews your application and verifies basic fit (revenue, structure, stage).</p>
+          </div>
+          <div class="card reveal" data-d="2">
+            <div class="card__num">02</div>
+            <h3>Founder Interview</h3>
+            <p>A 30-minute call to understand your business, goals, and what you're looking for.</p>
+          </div>
+          <div class="card reveal" data-d="3">
+            <div class="card__num">03</div>
+            <h3>Welcome to the Network</h3>
+            <p>Once vetted, you choose your tier, get your Verified badge, and join the community.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <a href="index.html" class="brand">
+            <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#C0A062"/>
+              <circle cx="16" cy="11" r="3.1" fill="#15294D"/>
+              <circle cx="10" cy="20" r="3.1" fill="#15294D"/>
+              <circle cx="22" cy="20" r="3.1" fill="#15294D"/>
+              <path d="M16 11 L10 20 M16 11 L22 20 M10 20 L22 20" stroke="#15294D" stroke-width="1.4" opacity=".55"/>
+            </svg>
+            The People's Fund
+          </a>
+          <p style="max-width:30ch; font-size:.94rem;">The peer investment network for growing businesses. Building the infrastructure for the companies that build America.</p>
+        </div>
+        <div class="footer__col">
+          <h5>Platform</h5>
+          <ul>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="how-it-works.html#structures">Deal Structures</a></li>
+            <li><a href="join.html">Apply to Join</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#mission">Mission</a></li>
+            <li><a href="join.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h5>Get Started</h5>
+          <ul>
+            <li><a href="join.html">Apply for Membership</a></li>
+            <li><a href="membership.html">Compare Tiers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <p><strong style="color:var(--text-on-dark-muted);">Important disclosures.</strong> The People's Fund is a membership network and community platform. It is not a broker-dealer, investment adviser, or securities exchange, and nothing on this website constitutes investment, legal, financial, or tax advice or an offer or solicitation to buy or sell any security.</p>
+        <p>Membership provides access to community, education, and introductions; it is not a securities transaction. Any investment between members is made solely between those parties, who are encouraged to seek independent legal and financial counsel. Transaction-facilitation services require partnership with a FINRA-registered broker-dealer and are not offered until that structure is in place. All figures, projections, and sample deals shown are illustrative estimates and not guarantees of outcome.</p>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 The People's Fund. All rights reserved.</span>
+        <span>Building the infrastructure for the companies that build America.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/main.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('applyForm');
+      if (!form) return;
+      var success = document.getElementById('formSuccess');
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      var required = ['company', 'name', 'email', 'revenue', 'structure'];
+
+      function fieldOf(el) {
+        return el ? el.closest('.field') : null;
+      }
+
+      function validateOne(id) {
+        var el = document.getElementById(id);
+        if (!el) return true;
+        var val = (el.value || '').trim();
+        var ok = val !== '';
+        if (id === 'email') ok = emailRe.test(val);
+        var field = fieldOf(el);
+        if (field) field.classList.toggle('invalid', !ok);
+        return ok;
+      }
+
+      // Clear invalid state as the user corrects a field.
+      required.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var evt = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(evt, function () {
+          var field = fieldOf(el);
+          if (field) field.classList.remove('invalid');
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var allValid = true;
+        var firstInvalid = null;
+        required.forEach(function (id) {
+          var ok = validateOne(id);
+          if (!ok) {
+            allValid = false;
+            if (!firstInvalid) firstInvalid = document.getElementById(id);
+          }
+        });
+
+        if (!allValid) {
+          if (firstInvalid && firstInvalid.focus) firstInvalid.focus();
+          return;
+        }
+
+        form.style.display = 'none';
+        if (success) {
+          success.classList.add('show');
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

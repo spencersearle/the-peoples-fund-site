@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Local tooling / editor config (not part of the site)
+.claude/
+.vscode/
